@@ -14,5 +14,15 @@ resource "azurerm_cosmosdb_sql_role_definition" "cosmosdb_sql_role_definitions" 
       data_actions = permissions.value.data_actions
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
