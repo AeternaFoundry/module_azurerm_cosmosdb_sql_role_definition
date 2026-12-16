@@ -97,7 +97,7 @@ EOT
         v.type == null || (contains(["BuiltInRole", "CustomRole"], v.type))
       )
     ])
-    error_message = "must be one of: BuiltInRole, CustomRole"
+    error_message = "must be one of: \"BuiltInRole\", \"CustomRole\""
   }
   validation {
     condition = alltrue([
